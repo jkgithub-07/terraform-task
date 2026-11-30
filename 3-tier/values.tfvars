@@ -5,13 +5,47 @@ internet_cidr = "0.0.0.0/0"
 vpc_conf = {
     cidr_block = "10.0.0.0/16"
     name = "tf_3_tier_vpc"
+    public_subnet_cidr = [
+        {
+            cidr_block = "10.0.1.0/24"
+        },
+        {
+            cidr_block = "10.0.2.0/24"
+        }
+        
+    ]
+    az=[
+        {
+            az = "us-east-1a"
+        },
+        {
+            az = "us=east=1b"
+        }
+        
+    ]
 
-    public_subnet_cidr_1 = "10.0.1.0/24"
-    public_subnet_cidr_2 = "10.0.2.0/24"
-    private_subnet_cidr_1 = "10.0.3.0/24"
-    private_subnet_cidr_2 = "10.0.4.0/24"
-    private_subnet_cidr_3 = "10.0.5.0/24"
-    private_subnet_cidr_4 = "10.0.6.0/24"
+    private_subnet_cidr = [
+        {
+            cidr_block = "10.0.3.0/24"
+        },
+        {
+            cidr_block = "10.0.4.0/24"
+        },
+        {
+            cidr_block = "10.0.5.0/24"
+        },
+        {
+            cidr_block = "10.0.6.0/24"
+        }
+
+    ]
+
+    # public_subnet_cidr_1 = "10.0.1.0/24"
+    # public_subnet_cidr_2 = "10.0.2.0/24"
+    # private_subnet_cidr_1 = "10.0.3.0/24"
+    # private_subnet_cidr_2 = "10.0.4.0/24"
+    # private_subnet_cidr_3 = "10.0.5.0/24"
+    # private_subnet_cidr_4 = "10.0.6.0/24"
 
     az1 = "us-east-1a"
     az2 = "us-east-1b"

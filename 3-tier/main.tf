@@ -56,8 +56,9 @@ module "autoscaling_grp"{
 # ALB
 module "alb" {
   source = "./modules/alb"
-  public_subnet_1_id = module.vpc.public_subnet_id_1
-  public_subnet_2_id = module.vpc.public_subnet_id_2
+  public_subnet_ids = module.vpc.public_subnet_id
+  # public_subnet_1_id = module.vpc.public_subnet_id_1
+  # public_subnet_2_id = module.vpc.public_subnet_id_2
   vpc_id = module.vpc.vpc_id
   environment = var.environment
   alb_conf = var.alb_conf

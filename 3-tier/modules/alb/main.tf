@@ -12,7 +12,7 @@ resource "aws_lb" "alb" {
   internal           = var.alb_conf.internal
   load_balancer_type = var.alb_conf.load_balancer_type
   security_groups    = [var.alb_sg_id]
-  subnets            = [var.public_subnet_1_id , var.public_subnet_2_id]
+  subnets            = var.public_subnet_ids
 
   enable_deletion_protection = var.alb_conf.enable_deletion_protection
 

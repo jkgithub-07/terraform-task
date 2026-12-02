@@ -47,7 +47,7 @@ resource "aws_autoscaling_group" "tf_asg" {
   desired_capacity   = var.asg_conf.desired_capacity
   max_size           = var.asg_conf.max_size
   min_size           = var.asg_conf.min_size
-  vpc_zone_identifier = [ var.private_subnet_1a, var.private_subnet_1b]
+  vpc_zone_identifier = var.private_app_subnet_id #[ var.private_subnet_1a, var.private_subnet_1b]
   #  Subnets automatically determine which availability zones the group will reside
 
   launch_template {

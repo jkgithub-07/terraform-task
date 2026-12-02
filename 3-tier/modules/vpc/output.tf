@@ -16,7 +16,10 @@ output "public_subnet_id" {
 # }
 
 # PRIVATE SUBNET APP TIER
-output "private_subnet_id" {
+output "private_subnet_id_app" {
+  value = aws_subnet.public_subnet[*].id
+}
+output "private_subnet_id_rds" {
   value = aws_subnet.public_subnet[*].id
 }
 # output "private_subnet_id_1a"{

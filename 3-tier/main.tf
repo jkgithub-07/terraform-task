@@ -27,8 +27,9 @@ module "rds" {
   source = "./modules/rds"
   region = var.region
   environment = var.environment
-  private_subnet_2a = module.vpc.private_subnet_id_2a
-  private_subnet_2b = module.vpc.private_subnet_id_2b
+  private_subnet_rds_id = module.vpc.private_subnet_id_rds
+  # private_subnet_2a = module.vpc.private_subnet_id_2a
+  # private_subnet_2b = module.vpc.private_subnet_id_2b
   rds_conf = var.rds_conf
   rds_sg_id = module.security_grp.rds_sg_id
 }
@@ -46,8 +47,9 @@ module "security_grp" {
 module "autoscaling_grp"{
   source = "./modules/autoscaling_grp"
   asg_sg_id = module.security_grp.asg_sg_id
-  private_subnet_1a = module.vpc.private_subnet_id_1a
-  private_subnet_1b = module.vpc.private_subnet_id_1b
+  private_app_subnet_id = module.vpc.private_subnet_id_app
+  # private_subnet_1a = module.vpc.private_subnet_id_1a
+  # private_subnet_1b = module.vpc.private_subnet_id_1b
   asg_conf = var.asg_conf
   environment = var.environment
   tg_arn = module.alb.alb_tg
@@ -63,6 +65,7 @@ module "alb" {
   environment = var.environment
   alb_conf = var.alb_conf
   alb_sg_id = module.security_grp.alb_sg_id
+
 }
 
 # # NETWORK ARCHITECTURE

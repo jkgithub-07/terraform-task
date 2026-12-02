@@ -20,24 +20,26 @@ vpc_conf = {
         },
         {
             az = "us=east=1b"
-        }
-        
+        }  
     ]
 
-    private_subnet_cidr = [
+
+    private_subnet_app_cidr = [
         {
             cidr_block = "10.0.3.0/24"
         },
         {
             cidr_block = "10.0.4.0/24"
-        },
+        }
+    ]
+
+    private_subnet_rds_cidr = [
         {
             cidr_block = "10.0.5.0/24"
         },
         {
             cidr_block = "10.0.6.0/24"
         }
-
     ]
 
     # public_subnet_cidr_1 = "10.0.1.0/24"
@@ -82,6 +84,12 @@ rds_conf = {
 sg_conf = {
     
     desc = "Allow inbound traffic and all outbound traffic"
+
+    alb = [
+        {
+            alb_from_port = 80
+        }
+    ]
     alb_from_port = 80
     alb_to_port = 80
     ip_protocol = "tcp"

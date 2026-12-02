@@ -35,10 +35,20 @@ resource "aws_subnet" "public_subnet" {
 # }
 
 #private(application tier)
-resource "aws_subnet" "private_subnet" {
-  count = length(var.vpc_conf.private_subnet_cidr)
+resource "aws_subnet" "private_subnet_app" {
+  count = length(var.vpc_conf.private_subnet_app_cidr)
   vpc_id     = aws_vpc.test_vpc.id   # required
-  cidr_block = var.vpc_conf.private_subnet_cidr[count.index].cidr_block         # optional
+  cidr_block = var.vpc_conf.private_subnet_app_cidr[count.index].cidr_block         # optional
+  availability_zone = var.vpc_conf.az[count.index].az   # optional 
+
+  tags = {
+    Name = "${var.vpc_conf.private_subnet_name}_${count.index}"
+  }
+}
+resource "aws_subnet" "private_subnet_rds" {
+  count = length(var.vpc_conf.private_subnet_rds_cidr)
+  vpc_id     = aws_vpc.test_vpc.id   # required
+  cidr_block = var.vpc_conf.private_subnet_rds_cidr[count.index].cidr_block         # optional
   availability_zone = var.vpc_conf.az[count.index].az   # optional 
 
   tags = {
@@ -66,6 +76,7 @@ resource "aws_subnet" "private_subnet" {
 #     Name = "${var.vpc_conf.private_subnet_name}_2a"
 #   }
 # }
+
 
 # resource "aws_subnet" "private_subnet_2b" {
 #   vpc_id     = aws_vpc.test_vpc.id   # required
@@ -163,8 +174,8 @@ resource "aws_route_table" "private_rt" {
 }
 
 resource "aws_route_table_association" "private_rt_association" {
-  count = length(var.vpc_conf.private_subnet_cidr)
-  subnet_id      = aws_subnet.private_subnet[count.index].id
+  count = length(var.vpc_conf.private_subnet_app_cidr)
+  subnet_id      = aws_subnet.private_subnet_app[count.index].id
   route_table_id = aws_route_table.private_rt.id  #required
 }
 

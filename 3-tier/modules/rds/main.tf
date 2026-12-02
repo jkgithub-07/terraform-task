@@ -2,7 +2,7 @@
 # db subnet group
 resource "aws_db_subnet_group" "tf_db_subnet" {
   name       = "${var.environment}_${var.rds_conf.db_subnet_name}"
-  subnet_ids = [var.private_subnet_2a , var.private_subnet_2b]
+  subnet_ids = var.private_subnet_rds_id  #[var.private_subnet_2a , var.private_subnet_2b]
 
   tags = {
     Name = "${var.environment}_${var.rds_conf.db_subnet_name}"

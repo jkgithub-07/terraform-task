@@ -1,11 +1,10 @@
 ## RDS
 # db subnet group
 resource "aws_db_subnet_group" "tf_db_subnet" {
-  name       = "${var.environment}_${var.rds_conf.db_subnet_name}"
+  name       = local.db_subnet_grp_name
   subnet_ids = var.private_subnet_rds_id  #[var.private_subnet_2a , var.private_subnet_2b]
-
   tags = {
-    Name = "${var.environment}_${var.rds_conf.db_subnet_name}"
+    Name = local.db_subnet_grp_name
   }
 }
 
@@ -26,7 +25,7 @@ resource "aws_db_instance" "rds_instance" {
   
 
   tags = {
-    Name = "${var.environment}_rds"
+    Name = local.rds_name
   }
 
 }

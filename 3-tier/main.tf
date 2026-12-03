@@ -32,6 +32,7 @@ module "rds" {
   # private_subnet_2b = module.vpc.private_subnet_id_2b
   rds_conf = var.rds_conf
   rds_sg_id = module.security_grp.rds_sg_id
+
 }
 
 # SECURITY GROUP

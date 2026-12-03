@@ -12,15 +12,17 @@ resource "aws_vpc" "test_vpc" {
 
 # SUBNETS (2 private and 1 public)
 #public
+
+
 resource "aws_subnet" "public_subnet" {
-  count = length(var.vpc_conf.public_subnet_cidr)
+  count = local.public_subnet_count
   vpc_id     = aws_vpc.test_vpc.id   # required
 
   cidr_block = var.vpc_conf.public_subnet_cidr[count.index].cidr_block       # optional
   availability_zone = var.vpc_conf.az[count.index].az# optional 
 
   tags = {
-    Name = "${var.vpc_conf.public_subnet_name}_${count.index}"
+    Name = local.public_subnet_name
   }
 }
 
@@ -36,23 +38,23 @@ resource "aws_subnet" "public_subnet" {
 
 #private(application tier)
 resource "aws_subnet" "private_subnet_app" {
-  count = length(var.vpc_conf.private_subnet_app_cidr)
+  count = local.app_subnet_count
   vpc_id     = aws_vpc.test_vpc.id   # required
   cidr_block = var.vpc_conf.private_subnet_app_cidr[count.index].cidr_block         # optional
   availability_zone = var.vpc_conf.az[count.index].az   # optional 
 
   tags = {
-    Name = "${var.vpc_conf.private_subnet_name}_${count.index}"
+    Name = local.private_subnet_name
   }
 }
 resource "aws_subnet" "private_subnet_rds" {
-  count = length(var.vpc_conf.private_subnet_rds_cidr)
+  count = local.rds_subnet_count
   vpc_id     = aws_vpc.test_vpc.id   # required
   cidr_block = var.vpc_conf.private_subnet_rds_cidr[count.index].cidr_block         # optional
   availability_zone = var.vpc_conf.az[count.index].az   # optional 
 
   tags = {
-    Name = "${var.vpc_conf.private_subnet_name}_${count.index}"
+    Name = local.rds_subnet_name
   }
 }
 
@@ -94,7 +96,7 @@ resource "aws_internet_gateway" "igw" {
   vpc_id = aws_vpc.test_vpc.id
 
   tags = {
-    Name = "${var.environment}_igw"
+    Name = local.igw_name
   }
 }
 
@@ -127,13 +129,13 @@ resource "aws_route_table" "public_rt" {
   }
 
   tags = {
-    Name = "${var.environment}_public_rt"
+    Name = local.public_rt_name
   }
 }
 
 # associating subnets to route table
 resource "aws_route_table_association" "public_rt_association" {
-  count = length(var.vpc_conf.public_subnet_cidr)
+  count = local.public_subnet_count
   subnet_id      = aws_subnet.public_subnet[count.index].id
   route_table_id = aws_route_table.public_rt.id  #required
 }
@@ -150,7 +152,7 @@ resource "aws_nat_gateway" "nat" {
   availability_mode = var.vpc_conf.nat_availability_mode
 
   tags = {
-    Name = "${var.environment}-nat"
+    Name = local.nat_name
   }
 }
 
@@ -169,12 +171,12 @@ resource "aws_route_table" "private_rt" {
   }
 
   tags = {
-    Name = "${var.environment}_private_rt"
+    Name = local.private_rt_name
   }
 }
 
 resource "aws_route_table_association" "private_rt_association" {
-  count = length(var.vpc_conf.private_subnet_app_cidr)
+  count = local.app_subnet_count
   subnet_id      = aws_subnet.private_subnet_app[count.index].id
   route_table_id = aws_route_table.private_rt.id  #required
 }

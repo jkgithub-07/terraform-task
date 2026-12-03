@@ -5,6 +5,7 @@ internet_cidr = "0.0.0.0/0"
 vpc_conf = {
     cidr_block = "10.0.0.0/16"
     name = "tf_3_tier_vpc"
+
     public_subnet_cidr = [
         {
             cidr_block = "10.0.1.0/24"
@@ -81,26 +82,59 @@ rds_conf = {
 
 }
 
-sg_conf = {
+# sg_conf = {
     
-    desc = "Allow inbound traffic and all outbound traffic"
+#     desc = "Allow inbound traffic and all outbound traffic"
 
-    alb = [
-        {
-            alb_from_port = 80
-        }
-    ]
-    alb_from_port = 80
-    alb_to_port = 80
-    ip_protocol = "tcp"
-    all_ports = "-1"
+#     alb = [
+#         {
+#             alb_from_port = 80
+#         }
+#     ]
+#     alb_from_port = 80
+#     alb_to_port = 80
+#     ip_protocol = "tcp"
+#     all_ports = "-1"
 
-    asg_from_port = 80
-    asg_to_port = 80
+#     asg_from_port = 80
+#     asg_to_port = 80
 
-    rds_from_port = 3306
-    rds_to_port =3306
+#     rds_from_port = 3306
+#     rds_to_port =3306
+# }
+
+sg_conf = {
+  desc        = "Allow required inbound traffic"
+  ip_protocol = "tcp"
+  all_ports   = "-1"
+
+  alb_ingress_rules = [
+    {
+        from_port = 80
+        to_port   = 80
+        cidr      = "0.0.0.0/0"
+    }
+  ]
+
+  asg_ingress_rules = [
+    {
+        from_port = 80
+        to_port   = 80
+    },
+    {
+        from_port = 22
+        to_port = 22
+    }
+  ]
+
+  rds_ingress_rules = [
+    {
+      from_port = 3306
+      to_port   = 3306
+    }
+  ]
 }
+
 
 asg_conf = {
     image_id = "ami-0aacbf72109c53c0c"
@@ -109,9 +143,9 @@ asg_conf = {
     policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
     instance_profile_name = "ec2-ssm-role-profile-tf"
 
-    desired_capacity   = 1
-    max_size           = 1
-    min_size           = 1
+    # desired_capacity   = 1
+    # max_size           = 1
+    # min_size           = 1
 
     launch_template_version = "$Latest"
 }
